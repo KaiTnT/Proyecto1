@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
+import jakarta.persistence.Column;
 
 
 @Entity
@@ -19,6 +20,7 @@ public class Usuario {
     @NotBlank(message = "El nombre es obligatorio")
     String nombre;
 
+    @Column(unique = true)
     @NotBlank(message = "El correo es obligatorio")
     @Email(message = "El correo no es válido")
     String correo;
