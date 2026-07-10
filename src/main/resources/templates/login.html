@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión - Luz y Vida</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Sobre nosotros</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/galeria">Galería</a>
+        <a href="/faq">Preguntas frecuentes</a>
+        <a href="/testimonios">Testimonios</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+    </div>
+
+    <details class="nav-dropdown" sec:authorize="isAuthenticated()">
+        <summary>Hola, <span sec:authentication="name">Usuario</span></summary>
+        <div class="dropdown-menu">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-boton">Cerrar sesión</button>
+            </form>
+        </div>
+    </details>
+
+    <details class="nav-dropdown" sec:authorize="isAnonymous()">
+        <summary>Cuenta</summary>
+        <div class="dropdown-menu">
+            <a href="/login">Iniciar sesión</a>
+            <a href="/registro">Crear cuenta</a>
+        </div>
+    </details>
+</nav>
+
+<h1>Iniciar sesión</h1>
+
+<form th:action="@{/login}" method="post">
+    <p>
+        <label>Correo:</label><br>
+        <input type="text" name="username">
+    </p>
+    <p>
+        <label>Contraseña:</label><br>
+        <input type="password" name="password">
+    </p>
+    <button type="submit">Entrar</button>
+</form>
+
+<p>¿No tienes cuenta? <a href="/registro">Regístrate aquí</a></p>
+
+<footer>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p class="footer-redes">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+    </p>
+</footer>
+<script>
+    const navLinks = document.querySelector('.nav-links');
+    let scrollInterval = null;
+
+    navLinks.addEventListener('mousemove', function(e) {
+        const rect = navLinks.getBoundingClientRect();
+        const distanciaDerecha = rect.right - e.clientX;
+        const distanciaIzquierda = e.clientX - rect.left;
+        const zonaSensible = 60;
+
+        clearInterval(scrollInterval);
+
+        if (distanciaDerecha < zonaSensible) {
+            scrollInterval = setInterval(() => {
+                navLinks.scrollLeft += 4;
+            }, 15);
+        } else if (distanciaIzquierda < zonaSensible) {
+            scrollInterval = setInterval(() => {
+                navLinks.scrollLeft -= 4;
+            }, 15);
+        }
+    });
+
+    navLinks.addEventListener('mouseleave', function() {
+        clearInterval(scrollInterval);
+    });
+</script>
+</body>
+</html>

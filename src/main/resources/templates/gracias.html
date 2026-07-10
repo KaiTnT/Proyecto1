@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Gracias</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+<h1 th:text="'¡Gracias, ' + ${nombre} + '!'">Gracias</h1>
+<p>Hemos recibido tu mensaje. Nos pondremos en contacto pronto.</p>
+<a href="/">Volver al inicio</a>
+<br>
+<a href="http://youtube.com">esta es nuestra pagina de preguntas frecuentes</a>
+</body>
+</html>

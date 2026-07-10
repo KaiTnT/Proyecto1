@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Preguntas frecuentes - Luz y Vida</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+<nav>
+    <div class="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Sobre nosotros</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/galeria">Galería</a>
+        <a href="/faq">Preguntas frecuentes</a>
+        <a href="/testimonios">Testimonios</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+    </div>
+
+    <details class="nav-dropdown" sec:authorize="isAuthenticated()">
+        <summary>Hola, <span sec:authentication="name">Usuario</span></summary>
+        <div class="dropdown-menu">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-boton">Cerrar sesión</button>
+            </form>
+        </div>
+    </details>
+
+    <details class="nav-dropdown" sec:authorize="isAnonymous()">
+        <summary>Cuenta</summary>
+        <div class="dropdown-menu">
+            <a href="/login">Iniciar sesión</a>
+            <a href="/registro">Crear cuenta</a>
+        </div>
+    </details>
+</nav>
+
+<h1>Preguntas frecuentes</h1>
+<p>Resolvemos las dudas más comunes sobre nuestros servicios.</p>
+
+<details class="faq-item">
+    <summary>¿Cuánto tiempo toma instalar paneles solaes?</summary>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Una instalación residencial estándar suele tomar entre 1 y 3 días, dependiendo del tamaño del sistema.</p>
+</details>
+
+<details class="faq-item">
+    <summary>¿Ofrecen garantía en sus instalaciones?</summary>
+    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Sí, todas nuestras instalaciones incluyen garantía de 10 años en equipos y 2 años en mano de obra.</p>
+</details>
+
+<details class="faq-item">
+    <summary>¿Trabajan con negocios además de hogares?</summary>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Sí, contamos con soluciones de energía solar y consultoría adaptadas tanto a hogares como a negocios de cualquier tamaño.</p>
+</details>
+
+<details class="faq-item">
+    <summary>¿Cómo solicito una cotización?</summary>
+    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. Puedes escribirnos a través del formulario de contacto en la página de inicio, o llamarnos directamente por teléfono.</p>
+</details>
+
+<footer>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p class="footer-redes">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+    </p>
+</footer>
+<script>
+    const navLinks = document.querySelector('.nav-links');
+    let scrollInterval = null;
+
+    navLinks.addEventListener('mousemove', function(e) {
+        const rect = navLinks.getBoundingClientRect();
+        const distanciaDerecha = rect.right - e.clientX;
+        const distanciaIzquierda = e.clientX - rect.left;
+        const zonaSensible = 60;
+
+        clearInterval(scrollInterval);
+
+        if (distanciaDerecha < zonaSensible) {
+            scrollInterval = setInterval(() => {
+                navLinks.scrollLeft += 4;
+            }, 15);
+        } else if (distanciaIzquierda < zonaSensible) {
+            scrollInterval = setInterval(() => {
+                navLinks.scrollLeft -= 4;
+            }, 15);
+        }
+    });
+
+    navLinks.addEventListener('mouseleave', function() {
+        clearInterval(scrollInterval);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre nosotros - Luz y Vida</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/nosotros">Sobre nosotros</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/galeria">Galería</a>
+        <a href="/faq">Preguntas frecuentes</a>
+        <a href="/testimonios">Testimonios</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+    </div>
+
+    <details class="nav-dropdown" sec:authorize="isAuthenticated()">
+        <summary>Hola, <span sec:authentication="name">Usuario</span></summary>
+        <div class="dropdown-menu">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-boton">Cerrar sesión</button>
+            </form>
+        </div>
+    </details>
+
+    <details class="nav-dropdown" sec:authorize="isAnonymous()">
+        <summary>Cuenta</summary>
+        <div class="dropdown-menu">
+            <a href="/login">Iniciar sesión</a>
+            <a href="/registro">Crear cuenta</a>
+        </div>
+    </details>
+</nav>
+<h1 th:text="'Sobre ' + ${empresa.nombre}">Sobre nosotros</h1>
+
+<div class="card">
+    <h2>Nuestra historia</h2>
+    <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+        incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Fundada en
+        <span th:text="${empresa.anioFundacion}">2015</span>, nuestra empresa ha crecido
+        gracias al compromiso con nuestros clientes y la comunidad.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Misión</h2>
+    <p>
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+        fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+        culpa qui officia deserunt mollit anim id est laborum.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Visión</h2>
+    <p>
+        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+        doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore
+        veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Nuestros valores</h2>
+    <ul>
+        <li>Compromiso con la sostenibilidad</li>
+        <li>Innovación constante</li>
+        <li>Transparencia con nuestros clientes</li>
+        <li>Excelencia en el servicio</li>
+    </ul>
+</div>
+<footer>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p class="footer-redes">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+    </p>
+</footer>
+<script>
+    const navLinks = document.querySelector('.nav-links');
+    let scrollInterval = null;
+
+    navLinks.addEventListener('mousemove', function(e) {
+        const rect = navLinks.getBoundingClientRect();
+        const distanciaDerecha = rect.right - e.clientX;
+        const distanciaIzquierda = e.clientX - rect.left;
+        const zonaSensible = 60;
+
+        clearInterval(scrollInterval);
+
+        if (distanciaDerecha < zonaSensible) {
+            scrollInterval = setInterval(() => {
+                navLinks.scrollLeft += 4;
+            }, 15);
+        } else if (distanciaIzquierda < zonaSensible) {
+            scrollInterval = setInterval(() => {
+                navLinks.scrollLeft -= 4;
+            }, 15);
+        }
+    });
+
+    navLinks.addEventListener('mouseleave', function() {
+        clearInterval(scrollInterval);
+    });
+</script>
+</body>
+</html>
