@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
+import org.springframework.dao.DataIntegrityViolationException;
 
 @Controller
 public class UsuarioController {
@@ -36,7 +37,13 @@ public class UsuarioController {
         nuevoUsuario.setContrasena(contrasenaEncriptada);
         nuevoUsuario.setRol("CLIENTE");
 
-        usuarioRepository.save(nuevoUsuario);
+        try {
+            usuarioRepository.save(nuevoUsuario);
+        } catch (DataIntegrityViolationException e) {
+            result.rejectValue("correo", "correo.duplicado", "Este correo ya está registrado");
+            return "registro";
+        }
+
         return "redirect:/login";
     }
 

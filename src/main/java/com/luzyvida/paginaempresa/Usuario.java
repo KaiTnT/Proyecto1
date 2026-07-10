@@ -10,6 +10,7 @@ import jakarta.validation.constraints.Size;
 import jakarta.persistence.Column;
 
 
+
 @Entity
 public class Usuario {
 
