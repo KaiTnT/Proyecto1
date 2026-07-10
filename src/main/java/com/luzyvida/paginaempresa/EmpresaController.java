@@ -68,6 +68,14 @@ public class EmpresaController {
         return "empleados";
     }
 
+    @GetMapping("/admin")
+    public String mostrarPanelAdmin(Model model) {
+        model.addAttribute("totalEmpleados", miembroRepository.count());
+        model.addAttribute("totalUsuarios", usuarioRepository.count());
+        model.addAttribute("totalTestimonios", testimonioRepository.count());
+        return "admin";
+    }
+
     @GetMapping("/empleados/{id}")
     public String mostrarDetalleEmpleado(@PathVariable Long id, Model model) {
         Miembro miembro = miembroRepository.findById(id)
