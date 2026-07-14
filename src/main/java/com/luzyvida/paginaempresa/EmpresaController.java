@@ -33,11 +33,17 @@ public class EmpresaController {
     public void inicializarDatos() {
         if (empresaRepository.count() == 0) {
             ArrayList<String> servicios = new ArrayList<>();
-            servicios.add("Energía solar");
-            servicios.add("Consultoría energética");
-            servicios.add("Mantenimiento eléctrico");
+            servicios.add("Actividades de lunes a domingo — horarios disponibles en nuestras redes sociales");
 
-            Empresa miEmpresa = new Empresa("Luz y Vida", 2015, true, "Av. Principal 123", servicios, "555-1234", "contacto@luzyvida.com");
+            Empresa miEmpresa = new Empresa(
+                    "Iglesia Luz y Vida - Una Familia de Conquista",
+                    1973,
+                    true,
+                    "Barrio Colombia, Calle 23 de Enero, Avenida Fuerzas Armadas",
+                    servicios,
+                    "",
+                    "LuzyVida@gmail.com"
+            );
             empresaRepository.save(miEmpresa);
         }
     }
