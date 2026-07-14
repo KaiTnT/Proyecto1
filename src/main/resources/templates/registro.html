@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Crear cuenta - Luz y Vida</title>
+    <title>Crear cuenta - Iglesia Luz y Vida</title>
     <link rel="stylesheet" th:href="@{/estilos.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -17,7 +17,7 @@
         <a href="/galeria">Galería</a>
         <a href="/faq">Preguntas frecuentes</a>
         <a href="/testimonios">Testimonios</a>
-        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Miembros de Iglesia</a>
     </div>
 
     <details class="nav-dropdown" sec:authorize="isAuthenticated()">
@@ -66,7 +66,7 @@
 <p>¿Ya tienes cuenta? <a href="/login">Inicia sesión aquí</a></p>
 
 <footer>
-    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Iglesia Luz y Vida. Todos los derechos reservados.</p>
     <p class="footer-redes">
         <a href="#"><i class="fa-brands fa-facebook"></i></a>
         <a href="#"><i class="fa-brands fa-instagram"></i></a>

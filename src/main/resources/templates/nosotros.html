@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Sobre nosotros - Luz y Vida</title>
+    <title>Sobre nosotros - Iglesia Luz y Vida</title>
     <link rel="stylesheet" th:href="@{/estilos.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -17,7 +17,7 @@
         <a href="/galeria">Galería</a>
         <a href="/faq">Preguntas frecuentes</a>
         <a href="/testimonios">Testimonios</a>
-        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Miembros de Iglesia</a>
     </div>
 
     <details class="nav-dropdown" sec:authorize="isAuthenticated()">
@@ -43,43 +43,52 @@
 <div class="card">
     <h2>Nuestra historia</h2>
     <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-        incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Fundada en
-        <span th:text="${empresa.anioFundacion}">2015</span>, nuestra empresa ha crecido
-        gracias al compromiso con nuestros clientes y la comunidad.
+        Nuestra congregación fue fundada el 20 de noviembre de
+        <span th:text="${empresa.anioFundacion}">1973</span>, y desde entonces ha sido
+        un hogar de fe para la comunidad del Barrio Colombia. Bajo el liderazgo de nuestro
+        pastor <strong>José Julián Caicaguare Prado</strong>, hemos crecido como una
+        verdadera familia de conquista, sirviendo a Dios y a nuestros vecinos con amor,
+        compromiso y perseverancia.
     </p>
 </div>
 
 <div class="card">
     <h2>Misión</h2>
     <p>
-        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-        fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-        culpa qui officia deserunt mollit anim id est laborum.
+        Todo esto será posible con el desarrollo efectivo de los siguientes ministerios:
     </p>
+    <ul>
+        <li>Vigilias semanales</li>
+        <li>Cadenas de ayuno</li>
+        <li>Red de oración</li>
+        <li>Ministerio de intercesión</li>
+        <li>Encuentro con la Palabra de Dios</li>
+    </ul>
 </div>
 
 <div class="card">
     <h2>Visión</h2>
     <p>
-        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-        doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore
-        veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+        Presentar el mensaje de nuestro Señor Jesucristo a hombres y mujeres,
+        discipulándoles y capacitándoles, asumiendo así un compromiso con Cristo y
+        con Su iglesia, con el fin de levantar de ellos una generación de
+        conquistadores apasionados, enviados a establecer el reino de Dios donde se
+        encuentren, y llegar al corazón del Padre para observar Su diseño y traerlo
+        a la tierra.
     </p>
 </div>
 
 <div class="card">
     <h2>Nuestros valores</h2>
     <ul>
-        <li>Compromiso con la sostenibilidad</li>
-        <li>Innovación constante</li>
-        <li>Transparencia con nuestros clientes</li>
-        <li>Excelencia en el servicio</li>
+        <li>Compromiso con nuestros hermanos</li>
+        <li>Servicio a nuestra comunidad cristiana</li>
+        <li>Guiar por el camino de las Escrituras</li>
+        <li>Siembra hacia nuestra comunidad</li>
     </ul>
 </div>
 <footer>
-    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Iglesia Luz y Vida. Todos los derechos reservados.</p>
     <p class="footer-redes">
         <a href="#"><i class="fa-brands fa-facebook"></i></a>
         <a href="#"><i class="fa-brands fa-instagram"></i></a>

@@ -17,7 +17,7 @@
         <a href="/galeria">Galería</a>
         <a href="/faq">Preguntas frecuentes</a>
         <a href="/testimonios">Testimonios</a>
-        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Equipo</a>
     </div>
 
     <details class="nav-dropdown" sec:authorize="isAuthenticated()">
@@ -42,7 +42,7 @@
 <section class="hero">
     <div class="hero-contenido">
         <h1 th:text="'Bienvenido a ' + ${empresa.nombre}">Bienvenido</h1>
-        <p>Energía limpia y soluciones sostenibles para tu hogar o negocio.</p>
+        <p>Una familia de fe, esperanza y conquista para toda la comunidad.</p>
         <a href="#contacto" class="hero-boton">Contáctanos</a>
     </div>
 </section>
@@ -84,7 +84,7 @@
     <button type="submit">Enviar</button>
 </form>
 <footer>
-    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Iglesia Luz y Vida. Todos los derechos reservados.</p>
     <p class="footer-redes">
         <a href="#"><i class="fa-brands fa-facebook"></i></a>
         <a href="#"><i class="fa-brands fa-instagram"></i></a>

@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Galería - Luz y Vida</title>
+    <title>Galería - Iglesia Luz y Vida</title>
     <link rel="stylesheet" th:href="@{/estilos.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -17,7 +17,7 @@
         <a href="/galeria">Galería</a>
         <a href="/faq">Preguntas frecuentes</a>
         <a href="/testimonios">Testimonios</a>
-        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Miembros de Iglesia</a>
     </div>
 
     <details class="nav-dropdown" sec:authorize="isAuthenticated()">
@@ -38,22 +38,45 @@
         </div>
     </details>
 </nav>
-<h1>Nuestra galería</h1>
-<p>Un vistazo a algunos de nuestros proyectos e instalaciones.</p>
 
-<div class="galeria">
-    <!-- Antes -->
-    <img src="https://picsum.photos/seed/solar1/400/300" alt="Instalación solar 1">
-    <!-- Después (con tu foto real) -->
-    <img th:src="@{/images/imagen1.jpeg}" alt="Instalación 1">
-    <img th:src="@{/images/proyecto2.jpg}" alt="Instalación solar 2">
-    <img th:src="@{/images/proyecto3.jpg}" alt="Instalación solar 3">
-    <img th:src="@{/images/proyecto4.jpg}" alt="Equipo de trabajo">
-    <img th:src="@{/images/proyecto5.jpg}" alt="Panel solar de cerca">
-    <img th:src="@{/images/proyecto6.jpg}" alt="Oficina">
+<h1>Nuestra galería</h1>
+<p>Momentos y actividades compartidos por nuestra congregación.</p>
+
+<div sec:authorize="isAuthenticated()" class="card">
+    <h2>Subir una foto</h2>
+    <p class="error-msg" th:if="${error}" th:text="${error}"></p>
+    <form th:action="@{/galeria}" method="post" enctype="multipart/form-data">
+        <p>
+            <label>Foto:</label><br>
+            <input type="file" name="archivo" accept="image/*" required>
+        </p>
+        <p>
+            <label>Comentario:</label><br>
+            <textarea name="comentario" required placeholder="Contanos sobre este momento..."></textarea>
+        </p>
+        <button type="submit">Publicar foto</button>
+    </form>
 </div>
+
+<div sec:authorize="isAnonymous()" class="card">
+    <p>Debes <a href="/login">iniciar sesión</a> para publicar una foto.</p>
+</div>
+
+<div class="testimonios">
+    <div class="testimonio-card" th:each="f : ${fotos}">
+        <img th:src="${f.url}" alt="Foto de la galería" class="galeria-foto">
+        <p class="testimonio-comentario" th:text="${f.comentario}">Comentario</p>
+        <p class="testimonio-autor" th:text="${f.usuario.nombre}">Nombre</p>
+        <form th:action="@{/galeria/{id}/eliminar(id=${f.id})}" method="post" sec:authorize="hasRole('ADMIN')">
+            <button type="submit" class="link-boton-eliminar">Eliminar</button>
+        </form>
+    </div>
+</div>
+
+<p th:if="${#lists.isEmpty(fotos)}">Todavía no hay fotos publicadas. ¡Sé el primero en compartir un momento!</p>
+
 <footer>
-    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Iglesia Luz y Vida. Todos los derechos reservados.</p>
     <p class="footer-redes">
         <a href="#"><i class="fa-brands fa-facebook"></i></a>
         <a href="#"><i class="fa-brands fa-instagram"></i></a>

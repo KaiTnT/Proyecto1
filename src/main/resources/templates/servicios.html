@@ -2,66 +2,12 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Servicios - Luz y Vida</title>
+    <title>Ministerios - Iglesia Luz y Vida</title>
     <link rel="stylesheet" th:href="@{/estilos.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
-<script>
-    const navLinks = document.querySelector('.nav-links');
-    let scrollInterval = null;
-
-    navLinks.addEventListener('mousemove', function(e) {
-        const rect = navLinks.getBoundingClientRect();
-        const distanciaDerecha = rect.right - e.clientX;
-        const distanciaIzquierda = e.clientX - rect.left;
-        const zonaSensible = 60;
-
-        clearInterval(scrollInterval);
-
-        if (distanciaDerecha < zonaSensible) {
-            scrollInterval = setInterval(() => {
-                navLinks.scrollLeft += 4;
-            }, 15);
-        } else if (distanciaIzquierda < zonaSensible) {
-            scrollInterval = setInterval(() => {
-                navLinks.scrollLeft -= 4;
-            }, 15);
-        }
-    });
-
-    navLinks.addEventListener('mouseleave', function() {
-        clearInterval(scrollInterval);
-    });
-</script>
-<script>
-    const navLinks = document.querySelector('.nav-links');
-    let scrollInterval = null;
-
-    navLinks.addEventListener('mousemove', function(e) {
-        const rect = navLinks.getBoundingClientRect();
-        const distanciaDerecha = rect.right - e.clientX;
-        const distanciaIzquierda = e.clientX - rect.left;
-        const zonaSensible = 60;
-
-        clearInterval(scrollInterval);
-
-        if (distanciaDerecha < zonaSensible) {
-            scrollInterval = setInterval(() => {
-                navLinks.scrollLeft += 4;
-            }, 15);
-        } else if (distanciaIzquierda < zonaSensible) {
-            scrollInterval = setInterval(() => {
-                navLinks.scrollLeft -= 4;
-            }, 15);
-        }
-    });
-
-    navLinks.addEventListener('mouseleave', function() {
-        clearInterval(scrollInterval);
-    });
-</script>
 <nav>
     <div class="nav-links">
         <a href="/">Inicio</a>
@@ -70,7 +16,7 @@
         <a href="/galeria">Galería</a>
         <a href="/faq">Preguntas frecuentes</a>
         <a href="/testimonios">Testimonios</a>
-        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Miembros de Iglesia</a>
     </div>
 
     <details class="nav-dropdown" sec:authorize="isAuthenticated()">
@@ -91,8 +37,8 @@
         </div>
     </details>
 </nav>
-<h1>Nuestros servicios</h1>
-<p>Conoce en detalle todo lo que ofrecemos para tu hogar o negocio.</p>
+<h1>Nuestros ministerios</h1>
+<p>Conoce en detalle los espacios donde servimos y crecemos juntos como congregación.</p>
 
 <div class="card" th:each="s : ${detalles}">
     <img th:src="@{'/images/' + ${s.imagen}}" th:alt="${s.nombre}" class="servicio-img">
@@ -101,7 +47,7 @@
     <p th:text="${s.descripcion}">Descripción del servicio.</p>
 </div>
 <footer>
-    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Iglesia Luz y Vida. Todos los derechos reservados.</p>
     <p class="footer-redes">
         <a href="#"><i class="fa-brands fa-facebook"></i></a>
         <a href="#"><i class="fa-brands fa-instagram"></i></a>

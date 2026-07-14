@@ -113,15 +113,21 @@ public class EmpresaController {
     @GetMapping("/servicios")
     public String mostrarServicios(Model model) {
         List<serviciodetalles> detalles = new ArrayList<>();
-        detalles.add(new serviciodetalles("Energía solar",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Instalamos paneles solares de alta eficiencia adaptados a las necesidades de tu hogar o negocio.",
-                "fa-solid fa-solar-panel", "energia-solar.jpg"));
-        detalles.add(new serviciodetalles("Consultoría energética",
-                "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Analizamos tu consumo actual y diseñamos un plan de eficiencia energética a medida.",
-                "fa-solid fa-chart-line", "consultoria.jpg"));
-        detalles.add(new serviciodetalles("Mantenimiento eléctrico",
-                "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Ofrecemos revisiones periódicas y soporte técnico para garantizar la seguridad de tus instalaciones.",
-                "fa-solid fa-screwdriver-wrench", "mantenimiento.jpg"));
+        detalles.add(new serviciodetalles("Vigilias semanales",
+                "Nos reunimos para velar en oración, buscando la presencia de Dios y renovando nuestras fuerzas espirituales como congregación.",
+                "fa-solid fa-moon", "vigilia.jpg"));
+        detalles.add(new serviciodetalles("Cadenas de ayuno",
+                "Como familia de fe, nos unimos en tiempos de ayuno para consagrarnos y buscar la dirección de Dios sobre nuestras vidas y nuestra iglesia.",
+                "fa-solid fa-hands-praying", "ayuno.jpg"));
+        detalles.add(new serviciodetalles("Red de oración",
+                "Un equipo comprometido a interceder por las peticiones de la congregación, sosteniendo en oración a cada familia y cada necesidad.",
+                "fa-solid fa-people-arrows", "oracion.jpg"));
+        detalles.add(new serviciodetalles("Ministerio de intercesión",
+                "Un grupo dedicado a la intercesión constante, cubriendo en oración a nuestros líderes, ministerios y a toda la obra de Dios.",
+                "fa-solid fa-hand-holding-heart", "intercesion.jpg"));
+        detalles.add(new serviciodetalles("Encuentro con la Palabra de Dios",
+                "Espacios de enseñanza bíblica donde crecemos en el conocimiento de la Palabra y fortalecemos nuestra fe día a día.",
+                "fa-solid fa-book-bible", "palabra.jpg"));
 
         model.addAttribute("detalles", detalles);
         return "servicios";
@@ -133,11 +139,6 @@ public class EmpresaController {
         Empresa miEmpresa = empresas.get(0);
         model.addAttribute("empresa", miEmpresa);
         return "nosotros";
-    }
-
-    @GetMapping("/galeria")
-    public String mostrarGaleria() {
-        return "galeria";
     }
 
     @GetMapping("/faq")

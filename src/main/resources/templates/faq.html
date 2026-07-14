@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Preguntas frecuentes - Luz y Vida</title>
+    <title>Preguntas frecuentes - Iglesia Luz y Vida</title>
     <link rel="stylesheet" th:href="@{/estilos.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -16,7 +16,7 @@
         <a href="/galeria">Galería</a>
         <a href="/faq">Preguntas frecuentes</a>
         <a href="/testimonios">Testimonios</a>
-        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Empleados</a>
+        <a href="/empleados" sec:authorize="hasRole('ADMIN')">Miembros de Iglesia</a>
     </div>
 
     <details class="nav-dropdown" sec:authorize="isAuthenticated()">
@@ -39,30 +39,30 @@
 </nav>
 
 <h1>Preguntas frecuentes</h1>
-<p>Resolvemos las dudas más comunes sobre nuestros servicios.</p>
+<p>Resolvemos las dudas más comunes sobre nuestra iglesia.</p>
 
 <details class="faq-item">
-    <summary>¿Cuánto tiempo toma instalar paneles solaes?</summary>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Una instalación residencial estándar suele tomar entre 1 y 3 días, dependiendo del tamaño del sistema.</p>
+    <summary>¿Cuáles son los horarios de las actividades?</summary>
+    <p>Tenemos actividades disponibles de lunes a domingo. Los horarios y detalles de cada una los publicamos siempre en nuestras redes sociales, así que te invitamos a seguirnos para no perderte nada.</p>
 </details>
 
 <details class="faq-item">
-    <summary>¿Ofrecen garantía en sus instalaciones?</summary>
-    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Sí, todas nuestras instalaciones incluyen garantía de 10 años en equipos y 2 años en mano de obra.</p>
+    <summary>¿Necesito ser miembro para asistir a los cultos?</summary>
+    <p>No. Todos son bienvenidos a nuestras actividades, seas o no miembro formal de la iglesia. Ser miembro es un paso posterior para quienes deseen comprometerse más de cerca con la congregación.</p>
 </details>
 
 <details class="faq-item">
-    <summary>¿Trabajan con negocios además de hogares?</summary>
-    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Sí, contamos con soluciones de energía solar y consultoría adaptadas tanto a hogares como a negocios de cualquier tamaño.</p>
+    <summary>¿Cómo puedo unirme a un ministerio?</summary>
+    <p>Contamos con varios ministerios, como la red de oración, el ministerio de intercesión y las cadenas de ayuno, entre otros. Podés acercarte después de cualquier actividad o escribirnos por nuestras redes sociales para que te orientemos.</p>
 </details>
 
 <details class="faq-item">
-    <summary>¿Cómo solicito una cotización?</summary>
-    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. Puedes escribirnos a través del formulario de contacto en la página de inicio, o llamarnos directamente por teléfono.</p>
+    <summary>¿Cómo puedo contactar al pastor o pedir oración?</summary>
+    <p>Podés escribirnos a <strong>LuzyVida@gmail.com</strong> o acercarte directamente en cualquiera de nuestras actividades. Con gusto te atenderemos.</p>
 </details>
 
 <footer>
-    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Luz y Vida. Todos los derechos reservados.</p>
+    <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> Iglesia Luz y Vida. Todos los derechos reservados.</p>
     <p class="footer-redes">
         <a href="#"><i class="fa-brands fa-facebook"></i></a>
         <a href="#"><i class="fa-brands fa-instagram"></i></a>
